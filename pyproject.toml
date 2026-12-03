@@ -20,7 +20,8 @@ dependencies = [
   "invenio-rdm-records>=32.0.0",
   "invenio-records-lom>=0.20.0",
   "invenio-records-marc21>=0.27.0",
-  "invenio-catalogue-marc21>=0.5.0"
+  "invenio-catalogue-marc21>=0.5.0",
+  "python-keycloak>=5.8.1"
 ]
 dynamic = ["version"]
 
@@ -57,6 +58,9 @@ invenio_config_tugraz = "invenio_config_tugraz.models"
 
 [project.entry-points."invenio_i18n.translations"]
 messages = "invenio_config_tugraz"
+
+[project.entry-points."invenio_jobs.jobs"]
+import_awards_tug = "invenio_config_tugraz.jobs:TUGrazImportAwardsProjectsJob"
 
 [project.optional-dependencies]
 tests = [
